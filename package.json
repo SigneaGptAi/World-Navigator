@@ -1,0 +1,7 @@
+{
+  "name": "flavius-navigator-live",
+  "version": "2.0.0",
+  "private": true,
+  "description": "PWA de navigare cu OpenStreetMap, GPS live si ghidare vocala",
+  "scripts": { "start": "python -m http.server 8080" }
+}

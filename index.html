@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f"><meta name="description" content="FLAVIUS NAVIGATOR LIVE — hartă, GPS și planificare de trasee.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <title>FLAVIUS NAVIGATOR LIVE</title>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#top" aria-label="FLAVIUS NAVIGATOR LIVE - pagina principală"><span class="brand-icon">FN</span><span><b>FLAVIUS NAVIGATOR LIVE</b><small>WORLD MAPS · GPS · ROUTES</small></span></a><div class="top-right"><span id="connectionDot" class="live-dot"></span><span id="connectionLabel" class="live-label">SE VERIFICĂ</span><button id="installBtn" class="outline" hidden>Instalează</button></div></header>
+<main class="app" id="top">
+  <section class="hero"><div><div class="eyebrow">NAVIGARE GLOBALĂ · VERSIUNEA 2.0</div><h1>Drumul tău.<br><em>Oriunde în lume.</em></h1><p>Caută destinații, planifică trasee și folosește GPS-ul telefonului pentru orientare. Datele de localizare sunt solicitate numai când activezi GPS-ul.</p></div><div class="hero-chip"><strong>FLAVIUS V2</strong><small>OpenStreetMap · Open routing</small></div></section>
+  <section class="navigator">
+    <aside class="route-panel" aria-label="Planificare traseu">
+      <div class="panel-title"><span>◉</span> PLANIFICĂ TRASEUL</div>
+      <label for="from">Punct de plecare</label><div class="field"><span class="pin start"></span><input id="from" autocomplete="off" placeholder="Locația mea sau oraș / adresă"></div>
+      <div class="field-actions"><button id="useLocation" class="text-btn">◎ Folosește GPS-ul</button><button id="swap" class="text-btn">⇅ Inversează</button></div>
+      <label for="to">Destinație</label><div class="field"><span class="pin end"></span><input id="to" autocomplete="off" placeholder="Unde vrei să ajungi?" enterkeyhint="go"></div>
+      <button id="routeBtn" class="route-btn">Caută și trasează ruta <span>→</span></button>
+      <div id="routeStatus" class="status" role="status" aria-live="polite">Introdu destinația pentru a începe.</div>
+      <div id="routeSummary" class="route-summary" hidden><div><b id="distance">—</b><small>DISTANȚĂ</small></div><div><b id="duration">—</b><small>DURATĂ ESTIMATĂ</small></div></div>
+      <div class="nav-controls"><button id="voiceBtn" class="control-btn" aria-pressed="false">🔈 Activează vocea</button><select id="voiceLanguage" aria-label="Limba ghidării vocale"><option value="ro-RO">Română</option><option value="it-IT">Italiano</option><option value="en-US">English</option></select></div>
+      <button id="startNavBtn" class="start-nav" disabled>▶ Pornește navigarea live</button><button id="stopNavBtn" class="stop-nav" hidden>■ Oprește navigarea</button>
+      <div id="gpsInfo" class="gps-info">GPS oprit · Apasă „Pornește navigarea live” după calcularea rutei.</div>
+      <div class="steps-heading">INSTRUCȚIUNI DE TRASEU</div><div id="steps" class="steps"></div>
+    </aside>
+    <div class="map-panel"><div class="map-toolbar"><div><b>HARTA LUMII</b><small id="mapCaption">OpenStreetMap · date globale</small></div><div class="map-buttons"><button id="locateBtn" title="Centrează pe locația mea" aria-label="Centrează pe GPS">◎</button><button id="zoomWorld" title="Arată lumea" aria-label="Arată lumea">🌐</button><button id="fullscreenBtn" title="Ecran complet" aria-label="Ecran complet">⛶</button></div></div><div id="map" aria-label="Hartă interactivă"></div><div class="map-attribution-note">Hartă © OpenStreetMap contributors · GPS numai cu permisiunea ta</div></div>
+  </section>
+  <section class="lower"><div class="info-card"><div class="info-icon">🌍</div><div><b>Hărți și localități</b><p>Caută orașe, străzi, adrese și puncte de interes din datele OpenStreetMap. Acoperirea depinde de datele disponibile în fiecare regiune.</p></div></div><div class="info-card"><div class="info-icon">🧭</div><div><b>Ghidare GPS și vocală</b><p>Urmărește poziția, primește indicații vocale și recalculează traseul când te îndepărtezi de ruta planificată. Folosește telefonul în siguranță, fără să privești ecranul în timp ce conduci.</p></div></div></section>
+  <section class="notice"><b>Informații importante despre servicii și siguranță</b><p>Versiunea V2 este o aplicație web publicabilă pentru testare. Hărțile, căutarea și rutarea folosesc servicii publice externe, fără garanție de disponibilitate sau trafic live. Timpul este estimativ și nu include condițiile reale de trafic. Nu înlocuiește indicatoarele, legislația rutieră sau un sistem de navigație certificat. Pentru utilizare comercială la scară, configurează furnizori cu licență și capacitate adecvată. GPS-ul funcționează numai cu permisiunea utilizatorului și conexiune securizată HTTPS.</p></section>
+  <footer>FLAVIUS NAVIGATOR LIVE · v2.0 · © OpenStreetMap contributors · Datele hărții: ODbL</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="./config.js"></script><script src="./app.js" defer></script>
+</body></html>
